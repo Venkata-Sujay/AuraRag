@@ -1,0 +1,24 @@
+# secrets
+.env
+# Claude Code local settings — can capture tokens; never commit/publish
+.claude/
+
+# runtime data (sqlite, local qdrant, uploaded files)
+data/
+data_verify/
+.smoke/
+
+# local embedding model cache (baked into the Docker image at build time instead)
+.fastembed_cache/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor/os
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

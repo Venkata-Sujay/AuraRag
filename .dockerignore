@@ -1,0 +1,15 @@
+# Keep the Docker build context (and HF Space repo) lean and secret-free.
+.venv/
+venv/
+data/
+data_verify/
+.fastembed_cache/
+.smoke/
+.env
+.claude/
+.git/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.output

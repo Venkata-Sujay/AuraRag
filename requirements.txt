@@ -1,0 +1,17 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+python-dotenv>=1.0
+pymupdf>=1.24
+qdrant-client>=1.12
+google-genai>=1.0
+groq>=0.13
+httpx>=0.27
+boto3>=1.34
+# Local, in-process embeddings (ONNX, CPU) — no API/quota/rate-limit.
+fastembed>=0.4
+# Multi-format ingestion
+python-docx>=1.1
+python-pptx>=0.6
+# OCR for scanned PDFs & images (pure-pip ONNX engine, no system Tesseract needed)
+rapidocr-onnxruntime>=1.3

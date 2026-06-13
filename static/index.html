@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraRAG — a small library for big documents</title>
+  <meta name="description" content="Upload documents up to 200MB — PDF, Word, PowerPoint, text, or scanned pages — and ask anything, with page-level citations.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>📚</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <button id="menuBtn" title="Library">☰</button>
+
+  <div class="app">
+    <!-- ============ sidebar ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">AuraRAG</div>
+      <p class="tagline">a small library for big documents</p>
+
+      <div class="zone-switch">
+        <button class="zone-btn active" data-zone="public">🌍 Library</button>
+        <button class="zone-btn" data-zone="vault">🗝️ My shelf</button>
+      </div>
+      <p class="vault-note hidden" id="vaultNote">Your shelf lives in this browser — clearing cookies loses it.</p>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.tiff,.bmp,.webp" multiple hidden>
+        <div class="dz-icon">📄</div>
+        <div class="dz-text">Drop files here<br><span id="dzLimit">or click — up to 200 MB each</span></div>
+        <div class="dz-types">PDF · Word · PowerPoint · text · images (OCR)</div>
+      </div>
+
+      <div class="upload-card hidden" id="uploadCard">
+        <div class="up-name" id="upName"></div>
+        <div class="steps">
+          <div class="step" data-s="uploading"><i></i>Upload</div>
+          <div class="step" data-s="parsing"><i></i>Read</div>
+          <div class="step" data-s="chunking"><i></i>Chop</div>
+          <div class="step" data-s="embedding"><i></i>Index</div>
+          <div class="step" data-s="ready"><i></i>Done</div>
+        </div>
+        <div class="bar"><i id="upBar"></i></div>
+        <div class="up-detail" id="upDetail"></div>
+      </div>
+
+      <div class="files" id="fileList"></div>
+
+      <div class="side-footer">
+        <div class="stats" id="statsLine">—</div>
+        <div class="provider" id="providerLine"></div>
+      </div>
+    </aside>
+
+    <!-- ============ chat ============ -->
+    <main class="chat">
+      <header class="chat-head">
+        <div class="zone-title" id="zoneTitle">🌍 Library</div>
+        <div class="head-actions">
+          <label class="toggle hidden" id="includeWrap">
+            <input type="checkbox" id="includePublic" checked>
+            <span class="track"><span class="thumb"></span></span>
+            also search the library
+          </label>
+          <button class="new-chat" id="newChatBtn" title="Clear this conversation and start fresh">✎ New chat</button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Ask your documents anything…"></textarea>
+        <button type="submit" id="sendBtn" title="Send">↑</button>
+      </form>
+    </main>
+
+    <!-- ============ sources panel ============ -->
+    <aside class="sources hidden" id="sourcesPanel">
+      <header>
+        <span>Where that came from</span>
+        <button id="closeSources" title="Close">×</button>
+      </header>
+      <div class="sources-body" id="sourcesBody"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
